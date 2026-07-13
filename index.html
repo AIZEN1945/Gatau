@@ -1,122 +1,331 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Website Perkenalan Fachry</title>
-    <style>
-        /* Mengatur agar perpindahan halaman/scroll terasa mulus */
-        html {
-            scroll-behavior: smooth;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Video Perkenalan Fachry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* =========================================================================
+   WEBSITE PERKENALAN FACHRY — PREMIUM 2 HALAMAN
+   -------------------------------------------------------------------------
+   Semua pengaturan teks dan file video ada di bagian bawah <script>
+   ========================================================================= */
 
-        body {
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #121212;
-            color: #ffffff;
-        }
+:root{
+  --bg-1: #121214;
+  --bg-2: #1a1a24;
+  --bg-3: #221c28;
+  --card: rgba(30, 30, 38, 0.65);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --ink: #f5f5fa;
+  --ink-soft: #a0a0b0;
+  --blue: #00adb5;
+  --blue-dark: #007c82;
+  --shadow: 0 20px 45px -18px rgba(0,0,0,0.7);
+}
 
-        /* Halaman Utama / Welcome Screen */
-        .hero-section {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            height: 100vh; /* Memenuhi satu layar penuh */
-            text-align: center;
-            background: linear-gradient(135deg, #1e1e2f, #121212);
-            padding: 20px;
-        }
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
 
-        .hero-section h1 {
-            font-size: 3rem;
-            margin-bottom: 10px;
-            letter-spacing: 2px;
-        }
+html{
+  height:100%;
+  overflow:hidden;
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+}
 
-        .hero-section h2 {
-            font-size: 1.8rem;
-            color: #00adb5; /* Warna aksen biru toska */
-            margin-bottom: 30px;
-            font-weight: 400;
-        }
+html,body{
+  margin:0; padding:0; height:100%;
+  font-family:'Quicksand', sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 15% 10%, var(--bg-3), transparent 45%),
+    radial-gradient(circle at 85% 90%, var(--bg-2), transparent 50%),
+    var(--bg-1);
+  overflow:hidden;
+  overscroll-behavior:none;
+}
 
-        /* Tombol Masuk */
-        .btn-masuk {
-            display: inline-block;
-            padding: 12px 35px;
-            font-size: 1.1rem;
-            color: #ffffff;
-            background-color: #00adb5;
-            text-decoration: none;
-            border-radius: 30px;
-            font-weight: bold;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(0, 173, 181, 0.4);
-        }
+#app{
+  position:relative;
+  width:100%;
+  height:100vh;
+  height:100dvh;
+  overflow:hidden;
+}
 
-        .btn-masuk:hover {
-            background-color: #007c82;
-            transform: translateY(-3px);
-            box-shadow: 0 6px 20px rgba(0, 173, 181, 0.6);
-        }
+/* ---------- ambient particles ---------- */
+.particle{
+  position:absolute;
+  top:-40px;
+  font-size:18px;
+  opacity:0.25;
+  animation:fall linear infinite;
+  pointer-events:none;
+  user-select:none;
+}
+@keyframes fall{
+  0%{ transform:translateY(-5vh) rotate(0deg); }
+  100%{ transform:translateY(110vh) rotate(200deg); }
+}
 
-        /* Halaman Selanjutnya / Tempat Video */
-        .video-section {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh; /* Layar penuh untuk konten video */
-            background-color: #18181c;
-            padding: 40px 20px;
-        }
+/* ---------- page system ---------- */
+.page{
+  position:absolute;
+  inset:0;
+  display:block;
+  padding:40px 18px;
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transform:translateY(18px) scale(0.98);
+  transition:opacity .55s ease, transform .55s ease, visibility .55s;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+}
+.page.active{
+  opacity:1;
+  visibility:visible;
+  pointer-events:auto;
+  transform:translateY(0) scale(1);
+}
 
-        .video-section h3 {
-            font-size: 2rem;
-            margin-bottom: 20px;
-        }
+.card{
+  width:100%;
+  max-width:480px;
+  margin:0 auto;
+  background:var(--card);
+  border:1px solid var(--card-border);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  border-radius:28px;
+  box-shadow:var(--shadow);
+  padding:40px 28px;
+  text-align:center;
+  position:relative;
+}
 
-        /* Pembungkus Video agar pas dan rapi */
-        .video-container {
-            width: 100%;
-            max-width: 800px;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-        }
+.eyebrow{
+  font-size:13px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--blue);
+  font-weight:700;
+  margin:0 0 12px;
+}
 
-        video {
-            width: 100%;
-            display: block;
-        }
-    </style>
+h1,h2,h3{
+  font-family:'Caveat', cursive;
+  color:var(--ink);
+  margin:0;
+  line-height:1.2;
+}
+
+.back-btn{
+  position:absolute;
+  top:18px;
+  left:18px;
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,0.1);
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(6px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  touch-action:manipulation;
+  font-size:18px;
+  color:var(--ink);
+  z-index:30;
+  transition:transform .2s ease, background .2s ease;
+}
+.back-btn:hover{ transform:scale(1.07); background:rgba(255,255,255,0.15); }
+
+.dots{
+  position:absolute;
+  top:20px; right:20px;
+  display:flex; gap:6px;
+  z-index:30;
+}
+.dots span{
+  width:7px; height:7px; border-radius:50%;
+  background:rgba(255,255,255,0.15);
+  transition:background .3s, transform .3s;
+}
+.dots span.on{ background:var(--blue); transform:scale(1.25); }
+
+/* buttons */
+.btn{
+  appearance:none;
+  border:none;
+  cursor:pointer;
+  touch-action:manipulation;
+  font-family:'Quicksand', sans-serif;
+  font-weight:700;
+  font-size:16px;
+  padding:15px 30px;
+  border-radius:999px;
+  transition:transform .15s ease, box-shadow .15s ease, background .2s;
+}
+.btn:active{ transform:scale(.96); }
+.btn-primary{
+  background:linear-gradient(180deg, var(--blue), var(--blue-dark));
+  color:#fff;
+  box-shadow:0 10px 25px -8px rgba(0, 173, 181, 0.45);
+}
+.btn-primary:hover{ box-shadow:0 12px 28px -8px rgba(0, 173, 181, 0.6); }
+.btn-block{ width:100%; }
+
+/* =========================== PAGE 1 — HERO =========================== */
+#page-1 h1{ font-size:46px; margin-bottom:4px; }
+#page-1 h2{ font-size:32px; color:var(--ink-soft); font-weight:500; margin-bottom:24px; }
+.avatar-deco{ font-size:45px; margin-bottom:18px; animation:bob 3s ease-in-out infinite; }
+@keyframes bob{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(-8px);} }
+
+/* =========================== PAGE 2 — VIDEO =========================== */
+.video-container {
+  width: 100%;
+  margin: 20px 0 10px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+  border: 1px solid rgba(255,255,255,0.05);
+  background: #000;
+}
+video {
+  width: 100%;
+  display: block;
+}
+.video-hint {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin-top: 8px;
+  line-height: 1.4;
+}
+
+@media (max-width:380px){
+  .card{ padding:30px 20px; }
+  #page-1 h1{ font-size:38px; }
+}
+</style>
 </head>
 <body>
 
-    <!-- HALAMAN PERTAMA -->
-    <section class="hero-section">
-        <h1>Video Perkenalan</h1>
-        <h2>Muhammad Fachry Syatir</h2>
-        <!-- Tombol ini otomatis mengarah ke id="halaman-video" di bawah -->
-        <a href="#halaman-video" class="btn-masuk">Masuk</a>
-    </section>
+<div id="app">
+  <!-- efek partikel estetik di background -->
+  <div id="particles"></div>
 
-    <!-- HALAMAN SELANJUTNYA -->
-    <section id="halaman-video" class="video-section">
-        <h3>Selamat Menonton</h3>
-        
-        <div class="video-container">
-            <!-- Ganti "video1.mp4" dengan nama file videomu sendiri -->
-            <video controls>
-                <source src="video1.mp4" type="video/mp4">
-                Browser kamu tidak mendukung tag video ini.
-            </video>
-        </div>
-    </section>
+  <!-- ===================== HALAMAN 1: HERO ===================== -->
+  <section class="page active" id="page-1">
+    <div class="card">
+      <div class="dots"><span class="on"></span><span></span></div>
+      <p class="eyebrow" id="heroEyebrow">Halaman Utama</p>
+      
+      <div class="avatar-deco">✨🚀✨</div>
+      <h1 id="heroTitle">Video Perkenalan</h1>
+      <h2 id="heroSubtitle">Muhammad Fachry Syatir</h2>
+      
+      <div style="margin-top: 30px;">
+        <button class="btn btn-primary btn-block" onclick="goTo(2)">Masuk →</button>
+      </div>
+    </div>
+  </section>
 
+  <!-- ===================== HALAMAN 2: VIDEO ===================== -->
+  <section class="page" id="page-2">
+    <div class="card">
+      <button class="back-btn" onclick="goTo(1)">←</button>
+      <div class="dots"><span></span><span class="on"></span></div>
+      <p class="eyebrow">Ruang Pemutar</p>
+      <h3 style="font-size:32px; margin-bottom: 5px;" id="videoHeading">Selamat Menonton</h3>
+
+      <div class="video-container">
+        <video id="mainVideo" controls>
+          <source id="videoSource" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+      
+      <p class="video-hint" id="videoHint">Klik tombol play di atas untuk memulai video perkenalan.</p>
+    </div>
+  </section>
+</div>
+
+<script>
+/* =========================================================================
+   ====================  EDIT DI SINI — CONFIG KONTEN  =====================
+   ========================================================================= */
+const CONFIG = {
+  // Teks Halaman Pertama
+  heroEyebrow: "Spesial",
+  heroTitle: "Video Perkenalan",
+  heroSubtitle: "Muhammad Fachry Syatir",
+
+  // Pengaturan Video Halaman Kedua
+  videoFile: "video1.mp4", // <--- GANTI dengan nama file videomu (wajib se-folder)
+  videoHeading: "Silakan Dilihat",
+  videoHint: "Gunakan handsfree biar suaranya lebih kedengaran jelas ya! ✨"
+};
+/* =========================== AKHIR BAGIAN EDIT =========================== */
+
+// Sinkronisasi data CONFIG ke elemen HTML
+function applyConfig(){
+  document.getElementById('heroEyebrow').textContent = CONFIG.heroEyebrow;
+  document.getElementById('heroTitle').textContent = CONFIG.heroTitle;
+  document.getElementById('heroSubtitle').textContent = CONFIG.heroSubtitle;
+  
+  document.getElementById('videoHeading').textContent = CONFIG.videoHeading;
+  document.getElementById('videoHint').textContent = CONFIG.videoHint;
+  
+  const videoSrc = document.getElementById('videoSource');
+  const videoPlayer = document.getElementById('mainVideo');
+  if(CONFIG.videoFile){
+    videoSrc.src = CONFIG.videoFile;
+    videoPlayer.load(); // Reload resource video setelah src berubah
+  }
+}
+
+// Navigasi halaman ala SPA (Single Page Application) yang mulus
+let currentPage = 1;
+function goTo(n){
+  const next = document.getElementById('page-'+n);
+  if(!next) return;
+  
+  // Pause video otomatis jika user klik tombol kembali ke halaman 1
+  if(n === 1) {
+    document.getElementById('mainVideo').pause();
+  }
+
+  document.getElementById('page-'+currentPage).classList.remove('active');
+  next.classList.add('active');
+  next.scrollTop = 0;
+  currentPage = n;
+}
+
+// Generator partikel melayang di background biar estetik
+function spawnParticles(){
+  const wrap = document.getElementById('particles');
+  const symbols = ['✨','💻','🚀','⭐'];
+  for(let i=0;i<12;i++){
+    const el = document.createElement('div');
+    el.className = 'particle';
+    el.textContent = symbols[i % symbols.length];
+    el.style.left = Math.random()*100 + 'vw';
+    el.style.animationDuration = (12 + Math.random()*8) + 's';
+    el.style.animationDelay = (Math.random()*6) + 's';
+    el.style.fontSize = (14 + Math.random()*8) + 'px';
+    wrap.appendChild(el);
+  }
+}
+
+// Inisialisasi saat web dibuka
+window.addEventListener('DOMContentLoaded', ()=>{
+  applyConfig();
+  spawnParticles();
+});
+</script>
 </body>
 </html>
-
